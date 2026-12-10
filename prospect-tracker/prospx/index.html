@@ -39436,7 +39436,7 @@ function makeFarmReportCard(org) {
     // sub-blend retains the adaptive over-grade penalty (Tool weight
     // climbs to 60% of its 30% slice when FV outruns Tool by ≥15);
     // Statcast layers on top at a fixed 20%.
-    return `${side} DvM+ · 50% FVDvM+ + 30% ToolDvM+ + 20% StatcastDvM+ at ${_devActiveWindow}. ${parts.join(' · ')}. Tool deltas are LEVEL-WEIGHTED (AA = 1.20×, AAA 1.10×, MLB 1.00×, A+ 0.95×, A 0.80×, CPX 0.60×, DSL 0.50×) so high-tool grades at AA count more than equivalent grades at DSL. Leaf letter grades anchor on 6y.`;
+    return `${side} DvM+ · 52.5% FVDvM+ + 22.5% ToolDvM+ + 25% StatcastDvM+ at ${_devActiveWindow} (the Tool share rises when FVDvM+ runs 15+ points ahead of ToolDvM+). ${parts.join(' · ')}. Tool deltas are LEVEL-WEIGHTED (AA = 1.20×, AAA 1.10×, MLB 1.00×, A+ 0.95×, A 0.80×, CPX 0.60×, DSL 0.50×) so high-tool grades at AA count more than equivalent grades at DSL. Leaf letter grades anchor on 7y.`;
   };
   // v30.7 - Sub-subgrade mini bars under each Dev leaf. Renders THREE
   // bars now (FV 50% / Tool 30% / Statcast 20%) so the reader sees the
@@ -39578,7 +39578,7 @@ function makeFarmReportCard(org) {
     return parts.join(' · ');
   };
   const _scqTooltip = _scqLeaf.mean != null
-    ? `Aggregate Statcast+ across ${_scqLeaf.graded_count ?? 0} graded actives (${_scqLeaf.hitter_count ?? 0} hitters / ${_scqLeaf.pitcher_count ?? 0} pitchers). 100 = league mean, +10 = 1σ. The same SC+ signal flows into Hitter/Pitcher DvM+ at the per-bucket level (20% of those leaves' internal blend); this leaf surfaces it as a standalone voice so SC+-strong systems get distinct credit in the Development parent.`
+    ? `Aggregate Statcast+ across ${_scqLeaf.graded_count ?? 0} graded actives (${_scqLeaf.hitter_count ?? 0} hitters / ${_scqLeaf.pitcher_count ?? 0} pitchers). 100 = league mean, +10 = 1σ. The same SC+ signal flows into Hitter/Pitcher DvM+ at the per-bucket level (25% of those leaves' internal blend); this leaf surfaces it as a standalone voice so SC+-strong systems get distinct credit in the Development parent.`
     : `Insufficient graded actives (needs ≥5 with Statcast+ on file).`;
   const devSubs =
     subCell('Hitter DvM+',  'dev_hitter',  'dev_hitter',  fmtDvm, _devHitterValue,  _devTooltip(_devHitterLeaf,  'Hitter')) +
@@ -40409,12 +40409,12 @@ function makeFarmDvmMultiWindowPanel(org) {
       <div style="font-size:9px;color:var(--text-tertiary);font-family:var(--font-mono);margin-top:2px;letter-spacing:0.02em;">${deltaStr}</div>
     </div>`;
   };
-  return `<div class="detail-title flush">Development arc <span class="detail-title-sub">DvM+ across three windows · 100 = league mean · +10 = 1σ above. 1y is the current pace, 3y smooths over the current draft cycle, 6y is the principal sustained-development signal.</span></div>
+  return `<div class="detail-title flush">Development arc <span class="detail-title-sub">DvM+ across three windows · 100 = league mean · +10 = 1σ above. 1y is the current pace, 3y smooths over the current draft cycle, 7y is the principal sustained-development signal.</span></div>
     <div class="tooldev-card">
       <div class="tooldev-grid" style="grid-template-columns:repeat(3,1fr);">
         ${cell("1y", "1y")}
         ${cell("3y", "3y")}
-        ${cell("6y", "6y")}
+        ${cell("7y", "7y")}
       </div>
       <div style="margin-top:8px;font-size:11px;color:var(--text-tertiary);text-align:right;">1y rank #${rank ?? " - "} of 30 orgs</div>
     </div>`;
@@ -40445,13 +40445,13 @@ function makeFarmDevCohortSplit(org) {
     if (overall != null) parts.push(`Overall ${overall}`);
     if (tool    != null) parts.push(`Tool ${tool}`);
     const breakdown = parts.length ? parts.join(' · ') : ' - ';
-    return `<div class="tooldev-cell ${tone}" title="${label} DvM+ ${v ?? ' - '} at ${win} · 70% cohort Overall DvM+ (FV growth restricted to ${label.toLowerCase()}s) + 30% Tool DvM+ (per-tool deltas). ${breakdown}.">
+    return `<div class="tooldev-cell ${tone}" title="${label} DvM+ ${v ?? ' - '} at ${win} · per-bucket blend of 52.5% cohort FVDvM+ (FV growth restricted to ${label.toLowerCase()}s) + 22.5% Tool DvM+ (per-tool deltas) + 25% StatcastDvM+. ${breakdown}.">
       <div class="td-label">${label}</div>
       <div class="td-val">${v ?? " - "}</div>
       <div style="font-size:9px;color:var(--text-tertiary);font-family:var(--font-mono);margin-top:2px;letter-spacing:0.02em;">${breakdown}</div>
     </div>`;
   };
-  return `<div class="detail-title">Cohort split <span class="detail-title-sub">Hitter vs Pitcher DvM+ at ${win} window · 70% cohort Overall DvM+ + 30% Tool DvM+. Surfaces which cohort is driving the org's headline dev pace.</span></div>
+  return `<div class="detail-title">Cohort split <span class="detail-title-sub">Hitter vs Pitcher DvM+ at ${win} window · per-bucket blend of 52.5% FVDvM+ + 22.5% Tool DvM+ + 25% StatcastDvM+. Surfaces which cohort is driving the org's headline dev pace.</span></div>
     <div class="tooldev-card">
       <div class="tooldev-grid" style="grid-template-columns:repeat(2,1fr);">
         ${cell("Hitter",  dh)}

@@ -10,7 +10,7 @@
   * Composite stretch: `_stretch_composite` magnifies distance from the
     league mean, monotonic + clamped to [0, 100].
   * 6y window: `FARM_TRAJECTORY_WINDOWS` carries "6y" (not "5y"); the
-    blended `trajectory_score` weights 60% 6y / 30% 3y / 10% 1y.
+    blended `trajectory_score` weights 60% principal (7y) / 30% 3y / 10% 1y.
   * 6y per-tool DvM+ window: `_compute_tool_deltas` honors a 6-year
     lookback by default and drops snapshots older than that.
   * 6y Conviction recency window: `_CONVICTION_RECENCY_YEARS == 6`.
