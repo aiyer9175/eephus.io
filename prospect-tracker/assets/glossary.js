@@ -960,10 +960,10 @@ function _methProseHTML() {
 
       <dt>DvM+ - Development vs Mean <span class="meth-tag">farm system</span></dt>
       <dd>A wRC+-style index of organizational development: an org's cumulative <strong>eFV</strong>
-      growth over a 1 / 3 / 6-year window scored against the league-mean farm (100 = mean, +10 =
-      one standard deviation). Acquisitions are nullified and graduations don't subtract, so it
-      measures only development of prospects already in the system. The farm grade weights
-      6y / 3y / 1y at 60 / 30 / 10%. ($DvM+, the per-prospect surplus-development index, is also
+      growth, credited as the change in FV-implied expected career WAR, over a 1- to 8-year window
+      and scored against the league-mean farm (100 = mean, +10 = one standard deviation).
+      Acquisitions are nullified and graduations don't subtract, so it measures only development
+      of prospects already in the system. The farm grade anchors on the 7-year window. ($DvM+, the per-prospect surplus-development index, is also
       eFV-based; ToolDvM+ stays on per-tool scout-grade growth, since the tool grades have no
       separate eFV time series.)</dd>
 

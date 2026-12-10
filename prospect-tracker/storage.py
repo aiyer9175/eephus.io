@@ -13904,12 +13904,10 @@ def export_timeseries_json(timeseries: list[PlayerTimeseries], out_path: Path,
         if _prov:
             _ranked25 = sorted(_pool, key=lambda p: (_eff_grade(p) or 0), reverse=True)[:FARM_DEPTH_END]
             entry["provisional_in_pool"] = sum(1 for p in _ranked25 if p.get("provisional"))
-        # Trajectory at each available window. The blended score (60% 6y
-        # + 30% 3y + 10% 1y) is also surfaced as `trajectory_score` so
-        # the report-card grading anchors on the principal multi-cycle
-        # signal — 6y dominates (sustained dev is the highest-conviction
-        # org tell), 3y smooths over the current draft cycle, and 1y
-        # still contributes so a hot current year isn't fully ignored.
+        # Trajectory at each available window. The blended score (60%
+        # principal window, currently 7y, + 30% 3y + 10% 1y) is surfaced as
+        # `trajectory_score` for the farm table and tooltips only; it no
+        # longer feeds the grade, which reads `dvm_plus` and the dev leaves.
         entry["trajectories"] = {
             key: _trajectory_score(
                 entry["fv_history"], lookback_days=days, as_of=today_iso,
